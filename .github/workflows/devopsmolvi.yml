@@ -1,20 +1,23 @@
 name: Build and Deploy NodeJS App on AWS
+
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 env:
   AWS_REGION: ap-southeast-2
-  ECR_REPOSITORY: biit_devops_mutable
   ECR_REGISTRY: 310697203233.dkr.ecr.ap-southeast-2.amazonaws.com
+  ECR_REPOSITORY: biit_devops_mutable
 
 jobs:
   Build-App:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - name: Checkout code
+        uses: actions/checkout@v5
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
