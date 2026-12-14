@@ -43,6 +43,9 @@ jobs:
         with:
           task-definition: ecs-task.json
           service: node-app-srv-1
+          cluster: biit_node_devops
+          force-new-deployment: true
+          wait-for-service-stability: true
           cluster: node-app-dev
           force-new-deployment: true
           wait-for-service-stability: true
