@@ -1,9 +1,9 @@
-      "portMappings": [
-        {
-          "containerPort": 8080,
-          "hostPort": 8080,
-          "protocol": "tcp",
-          "name": "main-8080-tcp",
-          "appProtocol": "http"
-        }
-      ],
+"portMappings": [
+  {
+    "containerPort": 8080,
+    "hostPort": 8080,
+    "protocol": "tcp",
+    "name": "main-8080-tcp",
+    "appProtocol": "http"
+  }
+],
