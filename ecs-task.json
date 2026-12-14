@@ -1,22 +1,50 @@
 {
-  "family": "node-app-tasks",
-  "networkMode": "awsvpc",
-  "executionRoleArn": "arn:aws:iam::550670296225:role/ecsTaskExecutionRole",
+  "family": "decisive-service-dnow2b",
   "containerDefinitions": [
     {
-      "name": "node-web-app",
-      "image": "550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest",
-      "essential": true,
+      "name": "Main",
+      "image": "310697203233.dkr.ecr.ap-southeast-2.amazonaws.com/biit_devops_mutable:latest",
+      "cpu": 0,
       "portMappings": [
         {
-          "containerPort": 8080,
-          "hostPort": 8080,
-          "protocol": "tcp"
+          "containerPort": 80,
+          "hostPort": 80,
+          "protocol": "tcp",
+          "name": "main-80-tcp",
+          "appProtocol": "http"
         }
-      ]
+      ],
+      "essential": true,
+      "environment": [],
+      "environmentFiles": [],
+      "mountPoints": [],
+      "volumesFrom": [],
+      "ulimits": [],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/decisive-service-dnow2b",
+          "awslogs-create-group": "true",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "ecs"
+        },
+        "secretOptions": []
+      },
+      "systemControls": []
     }
   ],
-  "requiresCompatibilities": ["FARGATE"],
-  "cpu": "512",
-  "memory": "1024"
+  "executionRoleArn": "arn:aws:iam::310697203233:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "volumes": [],
+  "placementConstraints": [],
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "1024",
+  "memory": "3072",
+  "enableFaultInjection": false
 }
